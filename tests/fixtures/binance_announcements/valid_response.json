@@ -1,0 +1,30 @@
+{
+  "code": "000000",
+  "message": null,
+  "data": {
+    "catalogs": [
+      {
+        "catalogId": 48,
+        "catalogName": "Delisting",
+        "articles": [
+          {
+            "code": "abc123",
+            "title": "Binance Will Delist XYZ, ABC on 2026-07-10",
+            "releaseDate": 1751900000000
+          }
+        ]
+      },
+      {
+        "catalogId": 49,
+        "catalogName": "New Listings",
+        "articles": [
+          {
+            "code": "def456",
+            "title": "Binance Will List DEF (DEF) in the Innovation Zone",
+            "releaseDate": 1751903600000
+          }
+        ]
+      }
+    ]
+  }
+}

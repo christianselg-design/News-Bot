@@ -1,0 +1,183 @@
+# Canonical Event-ID <-> Investing.com-Name + ForexFactory-Name (Anhang D)
+#
+# Deckt die ca. 20-30 wiederkehrenden High/Medium-Impact-Events ab, die
+# tatsächlich getrackt werden (nicht alle tausend Events aus investpy).
+# Namen sind nach bestem Wissen vorbelegt (investpy-Namen live gegen
+# investing.com verifiziert, siehe backfill/test_investpy_access.py) —
+# ForexFactory-Namen MÜSSEN bei Implementierungsbeginn live gegengeprüft
+# werden (kein Internetzugriff auf forexfactory.com in dieser Session),
+# analog zu den vier TODO-RSS-Endpunkten in settings_news.yaml.
+
+events:
+  # --- USA ---
+  - canonical_id: us_nonfarm_payrolls
+    country: "united states"
+    investing_com_name: "Nonfarm Payrolls"
+    forexfactory_name: "Non-Farm Employment Change"
+    impact: high
+
+  - canonical_id: us_adp_employment
+    country: "united states"
+    investing_com_name: "ADP Nonfarm Employment Change"
+    forexfactory_name: "ADP Non-Farm Employment Change"
+    impact: high
+
+  - canonical_id: us_unemployment_rate
+    country: "united states"
+    investing_com_name: "Unemployment Rate"
+    forexfactory_name: "Unemployment Rate"
+    impact: high
+
+  - canonical_id: us_cpi_yoy
+    country: "united states"
+    investing_com_name: "CPI (YoY)"
+    forexfactory_name: "CPI y/y"
+    impact: high
+
+  - canonical_id: us_core_cpi_mom
+    country: "united states"
+    investing_com_name: "Core CPI (MoM)"
+    forexfactory_name: "Core CPI m/m"
+    impact: high
+
+  - canonical_id: us_fed_interest_rate_decision
+    country: "united states"
+    investing_com_name: "Fed Interest Rate Decision"
+    forexfactory_name: "Federal Funds Rate"
+    impact: high
+
+  - canonical_id: us_ism_manufacturing_pmi
+    country: "united states"
+    investing_com_name: "ISM Manufacturing PMI"
+    forexfactory_name: "ISM Manufacturing PMI"
+    impact: high
+
+  - canonical_id: us_ism_services_pmi
+    country: "united states"
+    investing_com_name: "ISM Non-Manufacturing PMI"
+    forexfactory_name: "ISM Services PMI"
+    impact: high
+
+  - canonical_id: us_retail_sales_mom
+    country: "united states"
+    investing_com_name: "Retail Sales (MoM)"
+    forexfactory_name: "Retail Sales m/m"
+    impact: high
+
+  - canonical_id: us_gdp_qoq
+    country: "united states"
+    investing_com_name: "GDP (QoQ)"
+    forexfactory_name: "Final GDP q/q"
+    impact: high
+
+  - canonical_id: us_core_pce_mom
+    country: "united states"
+    investing_com_name: "Core PCE Price Index (MoM)"
+    forexfactory_name: "Core PCE Price Index m/m"
+    impact: medium
+
+  - canonical_id: us_ppi_mom
+    country: "united states"
+    investing_com_name: "PPI (MoM)"
+    forexfactory_name: "PPI m/m"
+    impact: medium
+
+  - canonical_id: us_durable_goods_orders_mom
+    country: "united states"
+    investing_com_name: "Durable Goods Orders (MoM)"
+    forexfactory_name: "Durable Goods Orders m/m"
+    impact: medium
+
+  - canonical_id: us_consumer_confidence
+    country: "united states"
+    investing_com_name: "CB Consumer Confidence"
+    forexfactory_name: "CB Consumer Confidence"
+    impact: medium
+
+  - canonical_id: us_initial_jobless_claims
+    country: "united states"
+    investing_com_name: "Initial Jobless Claims"
+    forexfactory_name: "Unemployment Claims"
+    impact: medium
+
+  - canonical_id: us_crude_oil_inventories
+    country: "united states"
+    investing_com_name: "Crude Oil Inventories"
+    forexfactory_name: "Crude Oil Inventories"
+    impact: medium
+
+  # --- Euroraum ---
+  - canonical_id: eu_ecb_interest_rate_decision
+    country: "euro zone"
+    investing_com_name: "ECB Interest Rate Decision"
+    forexfactory_name: "Main Refinancing Rate"
+    impact: high
+
+  - canonical_id: eu_cpi_yoy
+    country: "euro zone"
+    investing_com_name: "CPI (YoY)"
+    forexfactory_name: "CPI y/y"
+    impact: high
+
+  - canonical_id: eu_unemployment_rate
+    country: "euro zone"
+    investing_com_name: "Unemployment Rate"
+    forexfactory_name: "Unemployment Rate"
+    impact: medium
+
+  - canonical_id: eu_gdp_qoq
+    country: "euro zone"
+    investing_com_name: "GDP (QoQ)"
+    forexfactory_name: "GDP q/q"
+    impact: high
+
+  # --- Deutschland ---
+  - canonical_id: de_ifo_business_climate
+    country: "germany"
+    investing_com_name: "Ifo Business Climate Index"
+    forexfactory_name: "Ifo Business Climate"
+    impact: medium
+
+  - canonical_id: de_cpi_mom
+    country: "germany"
+    investing_com_name: "CPI (MoM)"
+    forexfactory_name: "German Prelim CPI m/m"
+    impact: medium
+
+  - canonical_id: de_zew_economic_sentiment
+    country: "germany"
+    investing_com_name: "German ZEW Economic Sentiment"
+    forexfactory_name: "German ZEW Economic Sentiment"
+    impact: medium
+
+  # --- UK ---
+  - canonical_id: uk_boe_interest_rate_decision
+    country: "united kingdom"
+    investing_com_name: "BoE Interest Rate Decision"
+    forexfactory_name: "Official Bank Rate"
+    impact: high
+
+  - canonical_id: uk_cpi_yoy
+    country: "united kingdom"
+    investing_com_name: "CPI (YoY)"
+    forexfactory_name: "CPI y/y"
+    impact: high
+
+  - canonical_id: uk_unemployment_rate
+    country: "united kingdom"
+    investing_com_name: "Unemployment Rate"
+    forexfactory_name: "Claimant Count Change"
+    impact: medium
+
+  # --- Japan ---
+  - canonical_id: jp_boj_interest_rate_decision
+    country: "japan"
+    investing_com_name: "BoJ Interest Rate Decision"
+    forexfactory_name: "BOJ Policy Rate"
+    impact: high
+
+  - canonical_id: jp_cpi_yoy
+    country: "japan"
+    investing_com_name: "National CPI (YoY)"
+    forexfactory_name: "National CPI y/y"
+    impact: medium

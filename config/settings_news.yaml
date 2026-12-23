@@ -1,0 +1,228 @@
+# ============================================================
+# News Bot – Master Configuration (Projekt 3N)
+# Analog zu settings.yaml (Alpaca) / settings_binance.yaml (Binance)
+# ============================================================
+
+# ────────────────────────────────────────────────────────────
+# PIPELINE
+# ────────────────────────────────────────────────────────────
+pipeline:
+  raw_news_path: "data/raw_news.jsonl"
+  calendar_events_path: "data/calendar_events.jsonl"
+  actual_values_path: "data/actual_values.jsonl"
+  reference_stats_path: "data/reference_stats.json"
+  low_impact_log_path: "data/low_impact_log.jsonl"
+  event_mapping_path: "config/event_mapping.yaml"
+  track_b_entities_path: "config/track_b_entities.yaml"
+  track_b_keywords_path: "config/track_b_keywords.yaml"
+  track_b_scores_path: "data/track_b_scores.jsonl"
+  dedup_store_path: "data/dedup_hashes.json"
+  news_signals_path: "data/news_signals.json"
+  event_call_cache_path: "data/event_call_cache.json"
+
+# ────────────────────────────────────────────────────────────
+# CLAUDE API (Anhang F — Phase 6)
+# ────────────────────────────────────────────────────────────
+claude:
+  model: "claude-haiku-4-5-20251001"   # F.7: kleineres/schnelleres Modell reicht für Klassifikation + kurze DE-Zusammenfassung
+  max_retries: 3
+  timeout_seconds: 20
+  max_tokens: 1024
+  dedup_retention_days: 30          # exakte Duplikat-Hashes älter als N Tage werden verworfen
+  circuit_breaker_state_path: "data/circuit_breaker_state.json"
+  circuit_breaker_threshold: 5      # 5 aufeinanderfolgende Fehlschläge -> Quelle deaktivieren (Anhang C.4)
+  request_timeout_seconds: 10
+
+# ────────────────────────────────────────────────────────────
+# WATCHLISTS (Anhang A.3 — keine Dopplung der Asset-Liste pflegen,
+# stattdessen aus den bestehenden Bot-Configs auslesen)
+# ────────────────────────────────────────────────────────────
+watchlists:
+  alpaca_settings_path: "../regime-trader/config/settings.yaml"
+  binance_settings_path: "../regime-trader-binance/config/settings_binance.yaml"
+  # Zusätzliche Makro-Reizwörter (DE + EN), unabhängig von der Ticker-Watchlist,
+  # siehe Anhang A.3
+  macro_keywords:
+    - "interest rate"
+    - "interest rates"
+    - "inflation"
+    - "recession"
+    - "trade war"
+    - "tariff"
+    - "tariffs"
+    - "sanctions"
+    - "zinsen"
+    - "zinssenkung"
+    - "zinserhöhung"
+    - "inflation"
+    - "rezession"
+    - "handelskrieg"
+    - "sanktionen"
+
+# ────────────────────────────────────────────────────────────
+# SCRAPER (Anhang C — Phase 2)
+# Selektoren TODO: bei Implementierungsbeginn per Live-Health-Check
+# (scraper/live_health_check.py) gegen die echte Seite verifizieren.
+# ────────────────────────────────────────────────────────────
+scraper:
+  forexfactory:
+    detail_page_url: "https://www.forexfactory.com/calendar"
+    primary_selector: "td.calendar__actual"
+    fallback_selector: "td.actual"
+    row_selector: "tr.calendar__row"
+  binance_announcements:
+    api_url: "https://www.binance.com/bapi/composite/v1/public/cms/article/catalog/list/query"
+
+# ────────────────────────────────────────────────────────────
+# QUELLEN (Anhang A.1)
+# ────────────────────────────────────────────────────────────
+sources:
+  - id: forexfactory_calendar
+    name: "ForexFactory Economic Calendar"
+    type: rss_xml
+    url: "https://nfs.faireconomy.media/ff_calendar_thisweek.xml"
+    track: A
+    category: macro_calendar
+    credibility_tier: null
+    asset_scope: both
+    poll_interval_minutes: 15
+    language: en
+    enabled: true
+
+  - id: fed_press_releases
+    name: "Federal Reserve Press Releases"
+    type: rss
+    url: "https://www.federalreserve.gov/feeds/press_all.xml"   # TODO: bei Implementierungsbeginn live verifizieren (Anhang A, Fußnote)
+    track: B
+    category: central_bank
+    credibility_tier: 1.0
+    asset_scope: both
+    poll_interval_minutes: 2
+    language: en
+    enabled: true
+
+  - id: ecb_press_releases
+    name: "EZB Pressemitteilungen"
+    type: rss
+    url: "https://www.ecb.europa.eu/rss/press.html"   # TODO: bei Implementierungsbeginn live verifizieren (Anhang A, Fußnote)
+    track: B
+    category: central_bank
+    credibility_tier: 1.0
+    asset_scope: both
+    poll_interval_minutes: 2
+    language: en
+    enabled: true
+
+  - id: trumpstruth
+    name: "Trump's Truth (Truth Social Archiv)"
+    type: rss
+    url: "https://www.trumpstruth.org/feed"
+    track: B
+    category: politics
+    credibility_tier: 1.0
+    asset_scope: both
+    poll_interval_minutes: 2
+    language: en
+    enabled: true
+
+  - id: yahoo_finance
+    name: "Yahoo Finance News"
+    type: rss
+    url: "https://finance.yahoo.com/news/rssindex"
+    track: B
+    category: macro_general
+    credibility_tier: 0.7
+    asset_scope: alpaca
+    poll_interval_minutes: 5
+    language: en
+    enabled: true
+
+  - id: cnbc_top
+    name: "CNBC Top News"
+    type: rss
+    url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114"   # TODO: bei Implementierungsbeginn live verifizieren (Anhang A, Fußnote)
+    track: B
+    category: macro_general
+    credibility_tier: 0.7
+    asset_scope: alpaca
+    poll_interval_minutes: 5
+    language: en
+    enabled: true
+
+  - id: tagesschau
+    name: "Tagesschau"
+    type: rss
+    url: "https://www.tagesschau.de/xml/rss2"
+    track: B
+    category: macro_general_de
+    credibility_tier: 0.7
+    asset_scope: both
+    poll_interval_minutes: 5
+    language: de
+    enabled: true
+
+  - id: gdelt_doc
+    name: "GDELT Doc 2.0 API"
+    type: api_poll
+    url: "https://api.gdeltproject.org/api/v2/doc/doc"
+    query_params:
+      query: "(finance OR economy OR markets OR crypto OR \"interest rate\") sourcelang:english"
+      mode: artlist
+      maxrecords: "50"
+      sort: datedesc
+      format: json
+    track: B
+    category: geopolitical
+    credibility_tier: 0.5
+    asset_scope: both
+    poll_interval_minutes: 15
+    language: multi
+    enabled: true
+
+  - id: cryptopanic
+    name: "CryptoPanic News"
+    type: rss
+    url: "https://cryptopanic.com/news/rss"
+    track: B
+    category: crypto
+    credibility_tier: 0.5
+    asset_scope: binance
+    poll_interval_minutes: 3
+    language: en
+    enabled: true
+
+  - id: cointelegraph
+    name: "CoinTelegraph"
+    type: rss
+    url: "https://cointelegraph.com/rss"
+    track: B
+    category: crypto
+    credibility_tier: 0.7
+    asset_scope: binance
+    poll_interval_minutes: 3
+    language: en
+    enabled: true
+
+  - id: coindesk
+    name: "CoinDesk"
+    type: rss
+    url: "https://www.coindesk.com/arc/outboundfeeds/rss/"   # TODO: bei Implementierungsbeginn live verifizieren (Anhang A, Fußnote)
+    track: B
+    category: crypto
+    credibility_tier: 0.7
+    asset_scope: binance
+    poll_interval_minutes: 3
+    language: en
+    enabled: true
+
+  - id: binance_announcements
+    name: "Binance Announcements"
+    type: scraper
+    url: "https://www.binance.com/bapi/composite/v1/public/cms/article/catalog/list/query"
+    track: B
+    category: exchange_announcement
+    credibility_tier: 1.0
+    asset_scope: binance
+    poll_interval_minutes: 5
+    language: en
+    enabled: false   # wird erst mit Phase 2 aktiviert

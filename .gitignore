@@ -1,0 +1,21 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Laufzeitdaten
+logs/
+data/*.jsonl
+data/news_signals.json
+control/connection_switch_log.jsonl
+*.log
+*.tmp

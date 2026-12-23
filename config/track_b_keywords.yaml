@@ -1,0 +1,64 @@
+# Track B Schweregrad-Keywords (Anhang B.2) — "was wird gesagt"
+# Vier Tiers, je Tier ein festes Gewicht (Mittelwert der im Dokument
+# angegebenen Spanne) — bewusst ein fester Wert statt eines Bereichs, damit
+# die Kombinationslogik (B.3) deterministisch bleibt.
+
+tiers:
+  - tier: 1
+    label: "Existenziell"
+    weight: 0.95
+    keywords:
+      - "declares war"
+      - "invasion"
+      - "coup"
+      - "assassination"
+      - "halts trading"
+      - "emergency meeting"
+      - "de-pegs"
+      - "bankruptcy"
+      - "files for bankruptcy"
+      - "default"
+      - "exchange hack"
+      - "exploit drains"
+      - "halts withdrawals"
+
+  - tier: 2
+    label: "Stark"
+    weight: 0.7
+    keywords:
+      - "surprise rate hike"
+      - "surprise rate cut"
+      - "tariffs announced"
+      - "resigns"
+      - "indicted"
+      - "indictment"
+      - "regulatory crackdown"
+      - "delisted"
+      - "delisting"
+      - "bans crypto"
+      - "sanctions imposed"
+      - "etf approved"
+      - "etf rejected"
+
+  - tier: 3
+    label: "Moderat"
+    weight: 0.4
+    keywords:
+      - "considering tariffs"
+      - "threatens"
+      - "in talks"
+      - "warns of"
+      - "expected to raise"
+      - "proposes"
+      - "under review"
+      - "investigating"
+
+  - tier: 4
+    label: "Schwach"
+    weight: 0.15
+    keywords:
+      - "could"
+      - "may consider"
+      - "analysts expect"
+      - "sources say"
+      - "rumored"

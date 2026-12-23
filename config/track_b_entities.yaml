@@ -1,0 +1,63 @@
+# Track B Entitäten-Liste (Anhang B.1) — "wer sagt etwas"
+# Gewicht 0-1, asset_scope wie in settings_news.yaml (alpaca/binance/both)
+
+entities:
+  - name: "Trump"
+    role: "US-Präsident"
+    weight: 1.0
+    asset_scope: both
+    aliases: ["Trump", "President Trump", "Donald Trump"]
+
+  - name: "Fed-Chair"
+    role: "US-Notenbank"
+    weight: 1.0
+    asset_scope: both
+    aliases: ["Powell", "Fed Chair", "Federal Reserve Chair", "Jerome Powell"]
+
+  - name: "EZB-Präsidentin"
+    role: "EU-Notenbank"
+    weight: 0.9
+    asset_scope: both
+    aliases: ["ECB President", "Lagarde"]
+
+  - name: "US-Finanzminister"
+    role: "Treasury"
+    weight: 0.8
+    asset_scope: both
+    aliases: ["Treasury Secretary", "US Treasury Secretary"]
+
+  - name: "SEC-Chair"
+    role: "Regulierung"
+    weight: 0.8
+    asset_scope: binance
+    aliases: ["SEC Chair", "SEC Chairman"]
+
+  - name: "Große Notenbanken"
+    role: "BoJ / PBoC / BoE"
+    weight: 0.8
+    asset_scope: both
+    aliases: ["BoJ", "Bank of Japan", "PBoC", "People's Bank of China", "BoE", "Bank of England"]
+
+  - name: "OPEC"
+    role: "Ölkartell"
+    weight: 0.7
+    asset_scope: alpaca
+    aliases: ["OPEC", "OPEC+"]
+
+  - name: "Exchange-Leitung"
+    role: "Binance-CEO / Coinbase-CEO"
+    weight: 0.7
+    asset_scope: binance
+    aliases: ["Binance CEO", "Coinbase CEO"]
+
+  - name: "CFTC-Chair"
+    role: "Regulierung"
+    weight: 0.6
+    asset_scope: binance
+    aliases: ["CFTC Chair", "CFTC Chairman"]
+
+  - name: "Senatoren/Abgeordnete"
+    role: "Politik (unspezifisch)"
+    weight: 0.3
+    asset_scope: both
+    aliases: ["Senator", "Congressman", "Congresswoman", "lawmaker"]

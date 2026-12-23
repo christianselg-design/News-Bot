@@ -1,0 +1,12 @@
+feedparser>=6.0.11
+requests>=2.31.0
+defusedxml>=0.7.1
+beautifulsoup4>=4.12.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+schedule>=1.2.0
+streamlit>=1.35.0
+plotly>=5.20.0
+pytest>=8.0.0
+investpy>=1.0.8
+anthropic>=0.40.0
