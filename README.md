@@ -1,10 +1,10 @@
 # News Bot — LLM-Pipeline für marktrelevante Nachrichten
 
-Ein Bot, der Wirtschafts- und Krypto-Nachrichten aus mehreren Quellen einsammelt, **regelbasiert** bewertet, wie überraschend sie für den Markt sind, und nur bei echter Überraschung ein LLM (Claude) für eine deutsche Einordnung und Handlungsempfehlung aufruft. Das Ergebnis ist eine Signal-Datei, die Trading-Bots lesen können.
+Ein Bot, der Wirtschafts- und Krypto-Nachrichten aus mehreren Quellen einsammelt, **regelbasiert** bewertet, wie überraschend sie für den Markt sind, und nur bei echter Überraschung ein LLM (Claude, Haiku 5.5 Model) für eine deutsche Einordnung und Handlungsempfehlung aufruft. Das Ergebnis ist eine Signal-Datei, die Trading-Bots lesen können.
 
 Teil meines privaten AI-Trading-Projekts. Entwickelt mit **Claude Code**: Architektur und Entscheidungen von mir, Implementierung durch den Agenten, jede Phase mit Tests abgesichert.
 
-> **Status:** Phase 1–6 von 8 fertig, **296 Tests, 0 failed**. Der Bot ist **nicht mit einem Trading-Bot verbunden** und läuft nicht produktiv. Alle LLM-Tests laufen gegen einen gemockten Client.
+> **Status:**296 Tests, 0 failed**. Der Bot ist **nicht mit einem Trading-Bot verbunden** und läuft nicht produktiv. Alle LLM-Tests laufen gegen einen gemockten Client.
 
 ---
 
