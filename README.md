@@ -1,6 +1,6 @@
 # News Bot — LLM-Pipeline für marktrelevante Nachrichten
 
-Ein Bot, der Wirtschafts- und Krypto-Nachrichten aus mehreren Quellen einsammelt, **regelbasiert** bewertet, wie überraschend sie für den Markt sind, und nur bei echter Überraschung ein LLM (Claude, Haiku 4.5 Model) für eine deutsche Einordnung und Handlungsempfehlung aufruft. Das Ergebnis ist eine Signal-Datei, die Trading-Bots lesen können.
+Ein Bot, der Wirtschafts- und Krypto-Nachrichten aus mehreren Quellen einsammelt, **regelbasiert** bewertet, wie überraschend sie für den Markt sind, und nur bei echter Überraschung ein LLM (Claude, Haiku 5.5 Model) für eine deutsche Einordnung und Handlungsempfehlung aufruft. Das Ergebnis ist eine Signal-Datei, die Trading-Bots lesen können.
 
 Teil meines privaten AI-Trading-Projekts. Entwickelt mit **Claude Code**: Architektur und Entscheidungen von mir, Implementierung durch den Agenten, jede Phase mit Tests abgesichert.
 
@@ -66,7 +66,7 @@ Schema-Prüfung → news_signals.json (atomar geschrieben)
 
 ## Tech-Stack
 
-Python · `feedparser` · `requests` · `beautifulsoup4` · `defusedxml` · `pyyaml` · `investpy` · Anthropic SDK (Claude Haiku 4.5) · `schedule` · `pytest`
+Python · `feedparser` · `requests` · `beautifulsoup4` · `defusedxml` · `pyyaml` · `investpy` · Anthropic SDK (Claude Haiku 5.5) · `schedule` · `pytest`
 
 ## Struktur
 
